@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chunked Prefill Benchmark</title>
+<link rel="stylesheet" href="style.css">
+<main>
+  <header>
+    <h1>Chunked Prefill Benchmark</h1>
+    <p>Time to first token, decode gaps, and persistent KV memory on TinyLlama with one Tesla T4.</p>
+  </header>
+  <div class="filters">
+    <label>Workload <select id="workload"></select></label>
+    <label>Client <select id="client"></select></label>
+  </div>
+  <p id="status" role="status"></p>
+  <div class="table-scroll">
+    <table>
+      <caption>Median across three repetitions</caption>
+      <thead><tr><th scope="col">Mode</th><th scope="col">First token (ms)</th><th scope="col">Median gap (ms)</th><th scope="col">Longest gap (ms)</th><th scope="col">Final KV (MB)</th></tr></thead>
+      <tbody id="metrics"></tbody>
+    </table>
+  </div>
+  <p><a href="../results/measurements.json">Full measurements and token traces</a></p>
+</main>
+<script type="module" src="dashboard.js"></script>
+</html>
